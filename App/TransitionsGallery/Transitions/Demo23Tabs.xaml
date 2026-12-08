@@ -1,0 +1,33 @@
+<UserControl x:Class="TransitionsGallery.Transitions.Demo23Tabs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <!-- the pill overshoots its landing spot by 3px in the travel direction, then settles -->
+    <Storyboard x:Name="SlideSb">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PillXf" Storyboard.TargetProperty="X">
+        <SplineDoubleKeyFrame x:Name="SlideXOver" KeyTime="0:0:0.19" KeySpline="0.22,1 0.36,1" />
+        <SplineDoubleKeyFrame x:Name="SlideXEnd" KeyTime="0:0:0.28" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Pill" Storyboard.TargetProperty="Width"
+                                     EnableDependentAnimation="True">
+        <SplineDoubleKeyFrame x:Name="SlideWEnd" KeyTime="0:0:0.25" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
+  </UserControl.Resources>
+
+  <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+    <!-- pill indicator behind the tabs -->
+    <Border x:Name="Pill" Height="34" Width="80" CornerRadius="9"
+            Background="{StaticResource AccentSoftBrush}"
+            HorizontalAlignment="Left" VerticalAlignment="Center">
+      <Border.RenderTransform>
+        <TranslateTransform x:Name="PillXf" />
+      </Border.RenderTransform>
+    </Border>
+    <StackPanel x:Name="Tabs" Orientation="Horizontal" Spacing="0">
+      <Border Tapped="OnTab" Tag="0" Padding="16,7"><TextBlock Text="Overview" FontSize="14" Foreground="{StaticResource InkBrush}" /></Border>
+      <Border Tapped="OnTab" Tag="1" Padding="16,7"><TextBlock Text="Activity" FontSize="14" Foreground="{StaticResource InkSoftBrush}" /></Border>
+      <Border Tapped="OnTab" Tag="2" Padding="16,7"><TextBlock Text="Settings" FontSize="14" Foreground="{StaticResource InkSoftBrush}" /></Border>
+    </StackPanel>
+  </Grid>
+</UserControl>

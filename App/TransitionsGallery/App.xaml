@@ -1,0 +1,23 @@
+<!-- RequestedTheme is pinned: the specimen sheet is a single-look light design (every surface
+     paints the warm-paper palette from MotionTokens), so Material chrome must not flip dark
+     under a dark OS while the page stays paper. The Dark palette in ColorPaletteOverride
+     remains available if a dark variant is ever designed. -->
+<Application x:Class="TransitionsGallery.App"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:utum="using:Uno.Toolkit.UI.Material"
+       RequestedTheme="Light">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- Load WinUI resources -->
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <utum:MaterialToolkitTheme
+          ColorOverrideSource="ms-appx:///Styles/ColorPaletteOverride.xaml" />
+        <ResourceDictionary Source="ms-appx:///Themes/MotionTokens.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+</Application>

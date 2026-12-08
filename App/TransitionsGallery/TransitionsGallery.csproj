@@ -1,0 +1,33 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>TransitionsGallery</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.companyname.transitionsgallery</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>TransitionsGallery</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>A specimen catalogue of 33 interface transitions from transitions.dev, rebuilt natively on the Uno Platform Skia renderer.</Description>
+
+    <!--
+      UnoFeatures are used to quickly add and manage features enabled for your app.
+      https://aka.platform.uno/singleproject-features
+    -->
+    <!-- Mvvm intentionally absent: the gallery has no viewmodels — demos are self-contained
+         controls driven by the Motion/Animator engine and storyboards. -->
+    <UnoFeatures>
+      Material;
+      Toolkit;
+      SkiaRenderer;
+    </UnoFeatures>
+  </PropertyGroup>
+
+</Project>

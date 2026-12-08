@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <!--
+    Material MD3 override mapped to the algebrica.org warm near-monochrome palette.
+    The site has no colour accent — charcoal ink IS the emphasis colour, so Primary /
+    Secondary / Tertiary / Error all collapse onto the charcoal + warm-neutral scale.
+    Keep these in sync with Themes/MotionTokens.xaml (Paper/Ink/Ink60/Ink38/Rule/RuleSoft).
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PrimaryColor">#312F2F</Color>
+      <Color x:Key="OnPrimaryColor">#F4EFEE</Color>
+      <Color x:Key="PrimaryContainerColor">#E9E3E2</Color>
+      <Color x:Key="OnPrimaryContainerColor">#312F2F</Color>
+      <Color x:Key="SecondaryColor">#706E6E</Color>
+      <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
+      <Color x:Key="SecondaryContainerColor">#E9E3E2</Color>
+      <Color x:Key="OnSecondaryContainerColor">#312F2F</Color>
+      <Color x:Key="TertiaryColor">#312F2F</Color>
+      <Color x:Key="OnTertiaryColor">#F4EFEE</Color>
+      <Color x:Key="TertiaryContainerColor">#E9E3E2</Color>
+      <Color x:Key="OnTertiaryContainerColor">#312F2F</Color>
+      <Color x:Key="ErrorColor">#312F2F</Color>
+      <Color x:Key="ErrorContainerColor">#E9E3E2</Color>
+      <Color x:Key="OnErrorColor">#F4EFEE</Color>
+      <Color x:Key="OnErrorContainerColor">#312F2F</Color>
+      <Color x:Key="BackgroundColor">#F4EFEE</Color>
+      <Color x:Key="OnBackgroundColor">#312F2F</Color>
+      <Color x:Key="SurfaceColor">#FFFFFF</Color>
+      <Color x:Key="OnSurfaceColor">#312F2F</Color>
+      <Color x:Key="SurfaceVariantColor">#E9E3E2</Color>
+      <Color x:Key="OnSurfaceVariantColor">#706E6E</Color>
+      <Color x:Key="OutlineColor">#A8A2A1</Color>
+      <Color x:Key="OnSurfaceInverseColor">#F4EFEE</Color>
+      <Color x:Key="SurfaceInverseColor">#312F2F</Color>
+      <Color x:Key="PrimaryInverseColor">#D7CDCB</Color>
+      <Color x:Key="SurfaceTintColor">#312F2F</Color>
+      <Color x:Key="OutlineVariantColor">#E9E3E2</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="PrimaryColor">#E9E3E2</Color>
+      <Color x:Key="OnPrimaryColor">#312F2F</Color>
+      <Color x:Key="PrimaryContainerColor">#454140</Color>
+      <Color x:Key="OnPrimaryContainerColor">#F4EFEE</Color>
+      <Color x:Key="SecondaryColor">#C8C1C0</Color>
+      <Color x:Key="OnSecondaryColor">#312F2F</Color>
+      <Color x:Key="SecondaryContainerColor">#454140</Color>
+      <Color x:Key="OnSecondaryContainerColor">#F4EFEE</Color>
+      <Color x:Key="TertiaryColor">#E9E3E2</Color>
+      <Color x:Key="OnTertiaryColor">#312F2F</Color>
+      <Color x:Key="TertiaryContainerColor">#454140</Color>
+      <Color x:Key="OnTertiaryContainerColor">#F4EFEE</Color>
+      <Color x:Key="ErrorColor">#E9E3E2</Color>
+      <Color x:Key="ErrorContainerColor">#454140</Color>
+      <Color x:Key="OnErrorColor">#312F2F</Color>
+      <Color x:Key="OnErrorContainerColor">#F4EFEE</Color>
+      <Color x:Key="BackgroundColor">#211F1F</Color>
+      <Color x:Key="OnBackgroundColor">#E9E3E2</Color>
+      <Color x:Key="SurfaceColor">#292625</Color>
+      <Color x:Key="OnSurfaceColor">#E9E3E2</Color>
+      <Color x:Key="SurfaceVariantColor">#454140</Color>
+      <Color x:Key="OnSurfaceVariantColor">#C8C1C0</Color>
+      <Color x:Key="OutlineColor">#8C8685</Color>
+      <Color x:Key="OnSurfaceInverseColor">#312F2F</Color>
+      <Color x:Key="SurfaceInverseColor">#E9E3E2</Color>
+      <Color x:Key="PrimaryInverseColor">#312F2F</Color>
+      <Color x:Key="SurfaceTintColor">#E9E3E2</Color>
+      <Color x:Key="OutlineVariantColor">#454140</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

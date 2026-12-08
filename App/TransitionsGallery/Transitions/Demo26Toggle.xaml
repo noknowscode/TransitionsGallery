@@ -1,0 +1,51 @@
+<UserControl x:Class="TransitionsGallery.Transitions.Demo26Toggle"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <!-- thumb travels 22px with a double bounce (value overshoot) and squash-stretches
+         mid-flight: wide along the travel axis at speed, round again as it lands -->
+    <Storyboard x:Name="OnSb">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="TranslateX">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.19" Value="23.5" KeySpline="0.34,1 0.64,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.28" Value="22"   KeySpline="0.34,1 0.64,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="22" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="ScaleX">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.1" Value="1.16" KeySpline="0.22,1 0.36,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.28" Value="1" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="ScaleY">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.1" Value="0.9" KeySpline="0.22,1 0.36,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.28" Value="1" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimation Storyboard.TargetName="OnTrack" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+    </Storyboard>
+    <Storyboard x:Name="OffSb">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="TranslateX">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.19" Value="-1.5" KeySpline="0.34,1 0.64,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="0" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="ScaleX">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.1" Value="1.16" KeySpline="0.22,1 0.36,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.28" Value="1" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ThumbXf" Storyboard.TargetProperty="ScaleY">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.1" Value="0.9" KeySpline="0.22,1 0.36,1" />
+        <SplineDoubleKeyFrame KeyTime="0:0:0.28" Value="1" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimation Storyboard.TargetName="OnTrack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+    </Storyboard>
+  </UserControl.Resources>
+
+  <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Border Width="52" Height="30" CornerRadius="15" Background="{StaticResource HairlineBrush}" />
+    <Border x:Name="OnTrack" Width="52" Height="30" CornerRadius="15" Background="{StaticResource AccentBrush}" Opacity="0" />
+    <Ellipse Width="24" Height="24" Fill="{StaticResource CardBrush}"
+             HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"
+             RenderTransformOrigin="0.5,0.5">
+      <Ellipse.RenderTransform>
+        <CompositeTransform x:Name="ThumbXf" />
+      </Ellipse.RenderTransform>
+    </Ellipse>
+  </Grid>
+</UserControl>

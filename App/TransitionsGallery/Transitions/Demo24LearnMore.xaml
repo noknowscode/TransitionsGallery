@@ -1,0 +1,54 @@
+<UserControl x:Class="TransitionsGallery.Transitions.Demo24LearnMore"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <Storyboard x:Name="HoverSb">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ArrowXf" Storyboard.TargetProperty="X">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="2" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TopArm" Storyboard.TargetProperty="Angle">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="-33" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BotArm" Storyboard.TargetProperty="Angle">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="33" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
+    <Storyboard x:Name="UnhoverSb">
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ArrowXf" Storyboard.TargetProperty="X">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="0" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TopArm" Storyboard.TargetProperty="Angle">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="-25" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+      <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BotArm" Storyboard.TargetProperty="Angle">
+        <SplineDoubleKeyFrame KeyTime="0:0:0.35" Value="25" KeySpline="0.22,1 0.36,1" />
+      </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
+  </UserControl.Resources>
+
+  <Border Background="Transparent"
+          PointerEntered="OnEnter" PointerExited="OnExit"
+          HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10">
+    <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+      <TextBlock Text="Learn more" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+      <!-- chevron: two arms pivoting at their shared right tip -->
+      <Grid Width="16" Height="18" VerticalAlignment="Center">
+        <Grid.RenderTransform>
+          <TranslateTransform x:Name="ArrowXf" />
+        </Grid.RenderTransform>
+        <Border Width="12" Height="2.6" CornerRadius="1.3"
+                Background="{StaticResource AccentBrush}"
+                HorizontalAlignment="Right" VerticalAlignment="Center"
+                RenderTransformOrigin="1,0.5">
+          <Border.RenderTransform><RotateTransform x:Name="TopArm" Angle="-25" /></Border.RenderTransform>
+        </Border>
+        <Border Width="12" Height="2.6" CornerRadius="1.3"
+                Background="{StaticResource AccentBrush}"
+                HorizontalAlignment="Right" VerticalAlignment="Center"
+                RenderTransformOrigin="1,0.5">
+          <Border.RenderTransform><RotateTransform x:Name="BotArm" Angle="25" /></Border.RenderTransform>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </Border>
+</UserControl>
